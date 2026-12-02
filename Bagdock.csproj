@@ -6,17 +6,23 @@
     <Nullable>enable</Nullable>
     <RootNamespace>Bagdock</RootNamespace>
     <PackageId>Bagdock</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <Authors>Bagdock</Authors>
     <Description>Official Bagdock API client for .NET</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://docs.bagdock.com/sdks/dotnet</PackageProjectUrl>
     <RepositoryUrl>https://github.com/bagdock/bagdock-dotnet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
     <PackageTags>bagdock;sdk;api;self-storage</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
+  <!-- System.Text.Json ships in the net8.0 shared framework, so no package reference is needed.
+       The 8.0.0 package this file used to pin has two high-severity advisories
+       (GHSA-8g4q-xg66-9fp4, GHSA-hh2w-p6rv-4g7w). -->
+
   <ItemGroup>
-    <PackageReference Include="System.Text.Json" Version="8.0.0" />
+    <None Include="README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
 
 </Project>
