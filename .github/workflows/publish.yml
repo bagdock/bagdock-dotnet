@@ -3,17 +3,27 @@ on:
   release:
     types: [published]
 
+# id-token: write lets NuGet/login exchange the workflow's OIDC token for a
+# one-hour API key under the nuget.org Trusted Publishing policy. No API key is stored.
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     if: github.event.release.target_commitish == 'main'
+    environment: nuget-publish
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "8.0.x"
-      - run: dotnet pack -c Release
-      - run: dotnet nuget push **/*.nupkg --source https://api.nuget.org/v3/index.json --api-key ${{ secrets.NUGET_API_KEY }}
+      - run: dotnet pack -c Release -o out
+      - name: NuGet login (Trusted Publishing)
+        id: login
+        uses: NuGet/login@v1
+        with:
+          # The nuget.org account that owns the Trusted Publishing policy, set as a repository variable.
+          user: ${{ vars.NUGET_USER }}
+      - run: dotnet nuget push "out/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json

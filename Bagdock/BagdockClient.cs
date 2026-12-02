@@ -75,7 +75,7 @@ public class BagdockClient : IDisposable
         var http = new HttpClient { BaseAddress = new Uri(url + "/") };
         if (bearerToken != null)
             http.DefaultRequestHeaders.Add("Authorization", $"Bearer {bearerToken}");
-        http.DefaultRequestHeaders.Add("User-Agent", "bagdock-dotnet/0.1.0");
+        http.DefaultRequestHeaders.Add("User-Agent", "bagdock-dotnet/0.2.0");
         http.Timeout = TimeSpan.FromSeconds(30);
         return http;
     }
